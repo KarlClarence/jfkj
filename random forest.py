@@ -127,13 +127,3 @@ if r2_score(y_test, xgb_pred) > r2_score(y_test, rf_pred):
 else:
     print("\n最佳模型: 随机森林")
     best_model = rf_model
-
-for i in range(10):
-    sample = X_test.iloc[i:i+1] 
-    prediction = xgb_model.predict(sample)
-    actual = y_test.iloc[i]
-    print(f"样本 {i}:")
-    print(f"预测值: {prediction[0]:.4f}")
-    print(f"实际值: {actual:.4f}")
-    print(f"差值: {abs(prediction[0] - actual):.4f}\n")
-
